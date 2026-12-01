@@ -51,8 +51,27 @@ async function fetchCSV() {
   return res.text();
 }
 
+// The CSV's records, one per row. A quoted cell can hold a line break (some
+// item descriptions wrap onto a second line), so a record ends only at a line
+// break outside quotes.
+function splitRecords(csv) {
+  const records = [];
+  let start = 0;
+  let inQuote = false;
+  for (let i = 0; i < csv.length; i++) {
+    const ch = csv[i];
+    if (ch === '"') inQuote = !inQuote;
+    else if (ch === "\n" && !inQuote) {
+      records.push(csv.slice(start, i).replace(/\r$/, ""));
+      start = i + 1;
+    }
+  }
+  records.push(csv.slice(start));
+  return records.filter((record) => record.trim());
+}
+
 function parseCSV(csv) {
-  const lines = csv.split(/\r?\n/).filter((l) => l.trim());
+  const lines = splitRecords(csv);
 
   const parseRow = (line) => {
     const cells = [];

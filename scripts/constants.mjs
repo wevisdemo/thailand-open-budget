@@ -7,11 +7,11 @@ export const INDEX_GID = "202026454";
 export const CORE_CONTENT_GID = "2082374670";
 
 export const SHEET_GID_MAP = {
-  "2568_drafted": "321838122",
-  "2569_drafted": "2114899200",
-  "2570_drafted": "753923495",
-  "2569_bill": "1209741224",
-  "2570_bill": "507271882",
+  "2568_drafted": "755905995",
+  "2569_drafted": "1836729177",
+  "2570_drafted": "1283899022",
+  "2569_bill": "542164732",
+  "2570_bill": "415829055",
 };
 
 export const COLUMN_MAP = {
