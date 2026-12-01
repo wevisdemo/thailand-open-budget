@@ -16,11 +16,12 @@ export const TREEMAP_GROUPINGS: TreemapGroupingOption[] = [
     label: "ประเภทงบ",
     rootLabel: "ประเภทงบทั้งหมด",
   },
-  {
-    value: "obligation",
-    label: "งบผูกพัน",
-    rootLabel: "งบทั้งหมด",
-  },
+  // Hidden from the treemap and table for now.
+  // {
+  //   value: "obligation",
+  //   label: "งบผูกพัน",
+  //   rootLabel: "งบทั้งหมด",
+  // },
 ];
 
 // Tile fills and their hover fills, given out in order from the largest
