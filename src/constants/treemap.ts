@@ -1,4 +1,5 @@
 import type { BudgetItem } from "@/types/budget";
+import type { DocSourceValue } from "@/constants/budget";
 import type {
   TreemapGrouping,
   TreemapGroupingOption,
@@ -16,13 +17,16 @@ export const TREEMAP_GROUPINGS: TreemapGroupingOption[] = [
     label: "ประเภทงบ",
     rootLabel: "ประเภทงบทั้งหมด",
   },
-  // Hidden from the treemap and table for now.
-  // {
-  //   value: "obligation",
-  //   label: "งบผูกพัน",
-  //   rootLabel: "งบทั้งหมด",
-  // },
+  {
+    value: "obligation",
+    label: "งบผูกพัน",
+    rootLabel: "งบทั้งหมด",
+  },
 ];
+
+// The documents whose งบผูกพัน figures are still being checked: the
+// grouping shows a notice there instead of a treemap or table.
+export const OBLIGATION_UNDER_REVIEW: DocSourceValue[] = ["2569-draft-1"];
 
 // Tile fills and their hover fills, given out in order from the largest
 // tile and repeating after the fifth. Three of the design's hover shades

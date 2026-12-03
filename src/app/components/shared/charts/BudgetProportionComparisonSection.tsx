@@ -9,6 +9,7 @@ import type {
   TreemapNode,
 } from "@/types/treemap";
 import {
+  OBLIGATION_UNDER_REVIEW,
   TREEMAP_GROUPINGS,
   getTreemapAmounts,
   getTreemapColor,
@@ -16,9 +17,11 @@ import {
   getTreemapNode,
   getTreemapPathKey,
 } from "@/constants/treemap";
+import type { DocSourceValue } from "@/constants/budget";
 import { getChangePercent } from "@/constants/organization";
 import { downloadCsv } from "@/lib/csv";
 import DownloadButton from "../ui/DownloadButton";
+import OrganizationEmptyState from "../organization/OrganizationEmptyState";
 import CategoryInfoModal from "../modals/CategoryInfoModal";
 import ObligationInfoModal from "../modals/ObligationInfoModal";
 import PlanInfoModal from "../modals/PlanInfoModal";
@@ -49,6 +52,9 @@ interface BudgetProportionComparisonSectionProps {
   // The country's budget, which the table's % column is a share of.
   countryBudget: number;
   year: number;
+  // The selected document, for groupings whose figures are still being
+  // checked in it.
+  docSource: DocSourceValue;
   // The CSV's file name before the grouping and year, e.g. "ministry_22".
   csvName: string;
 }
@@ -61,6 +67,7 @@ export default function BudgetProportionComparisonSection({
   previousTrees,
   countryBudget,
   year,
+  docSource,
   csvName,
 }: BudgetProportionComparisonSectionProps) {
   const [grouping, setGrouping] = useState<TreemapGroupingOption>(
@@ -150,6 +157,9 @@ export default function BudgetProportionComparisonSection({
   // breadcrumb.
   const hasLevels = getTreemapDepth(tree) > 1;
   const isEmpty = node.children.length === 0;
+  const isUnderReview =
+    grouping.value === "obligation" &&
+    OBLIGATION_UNDER_REVIEW.includes(docSource);
 
   return (
     <div ref={measureRef} className="flex flex-col gap-[8px]">
@@ -183,14 +193,14 @@ export default function BudgetProportionComparisonSection({
         <DownloadButton
           text="ดาวน์โหลดตารางนี้"
           onClick={handleDownload}
-          disabled={isEmpty}
+          disabled={isEmpty || isUnderReview}
           className="self-start md:self-auto"
         />
       </div>
       <div className="flex items-center justify-between gap-[8px]">
         {/* The table always shows the top level, so only the treemap has a
             breadcrumb. */}
-        {view === "treemap" && hasLevels && (
+        {view === "treemap" && hasLevels && !isUnderReview && (
           <TreemapBreadcrumb
             tree={tree}
             node={node}
@@ -215,7 +225,9 @@ export default function BudgetProportionComparisonSection({
         </ContentSwitcher>
       </div>
       <div className="mt-[8px]">
-        {isEmpty ? (
+        {isUnderReview ? (
+          <OrganizationEmptyState message="ข้อมูลงบประมาณของปีนี้ อยู่ระหว่างการตรวจสอบความถูกต้องของข้อมูล" />
+        ) : isEmpty ? (
           <p className="text-text-02 bg-white px-[16px] py-[24px]">
             ไม่มีรายการงบประมาณในปีนี้
           </p>

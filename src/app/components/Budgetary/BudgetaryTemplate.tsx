@@ -189,6 +189,7 @@ export default function BudgetaryTemplate({
               previousTrees={previousTrees}
               countryBudget={countryBudget}
               year={year}
+              docSource={docSource}
               csvName={`budgetary_${budgetaryId}`}
             />
             <OrganizationItemSection

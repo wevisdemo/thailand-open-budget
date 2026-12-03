@@ -163,6 +163,7 @@ export default function MinistryTemplate({
               previousTrees={previousTrees}
               countryBudget={countryBudget}
               year={year}
+              docSource={docSource}
               csvName={`ministry_${ministryId}`}
             />
             <OrganizationItemSection
