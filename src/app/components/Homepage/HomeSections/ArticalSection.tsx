@@ -176,7 +176,7 @@ function ArticalSection() {
         if (cancelled) return;
         const posts = env?.body ?? [];
         setBasicsCards(mapPostsToCards(posts, "b"));
-        const total = Number(env?.headers?.["X-WP-TotalPages"]);
+        const total = Number(env?.headers?.["X-WP-Total"]);
         setBasicsTotal(Number.isFinite(total) ? total : null);
       })
       .catch(() => {
@@ -192,7 +192,7 @@ function ArticalSection() {
         if (cancelled) return;
         const posts = env?.body ?? [];
         setIssuesCards(mapPostsToCards(posts, "i"));
-        const total = Number(env?.headers?.["X-WP-TotalPages"]);
+        const total = Number(env?.headers?.["X-WP-Total"]);
         setIssuesTotal(Number.isFinite(total) ? total : null);
       })
       .catch(() => {

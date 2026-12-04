@@ -46,9 +46,9 @@ const HeroSection = ({
               <li className="text-text-04 text-b6">
                 ฉบับร่างงบประมาณ (วาระ 1) ระหว่าง ปีงบฯ 2568 - ปัจจุบัน
               </li>
-              {/* <li className="text-gray-60 text-b6">
-                ฉบับที่สภาอนุมัติ (วาระ 3) ระหว่าง ปีงบฯ 2569 - ปัจจุบัน
-              </li> */}
+              <li className="text-text-04 text-b6">
+                พ.ร.บ. งบประมาณ (วาระ 3) ระหว่าง ปีงบฯ 2569-ปีปัจจุบัน
+              </li>
             </ul>
           </div>
         </div>
